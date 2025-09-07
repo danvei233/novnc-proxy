@@ -1,0 +1,16 @@
+[Unit]
+Description=VNC Proxy Service
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/etc/vncproxy
+# 程序执行路径
+ExecStart=/etc/vncproxy/novnc-porxy
+Restart=on-failure
+RestartSec=5
+# 如果需要日志可指定
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=vncproxy
+[Install]
+WantedBy=multi-user.target

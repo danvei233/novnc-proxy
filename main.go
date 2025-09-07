@@ -3,6 +3,7 @@ package main
 import (
 	"github.com/danvei233/novnc-porxy/utils"
 	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 	"github.com/koding/websocketproxy"
 	"net/http"
 	"net/url"
@@ -62,5 +63,8 @@ func handler(c *gin.Context) {
 		return
 	}
 	proxy := websocketproxy.NewProxy(u)
+	proxy.Upgrader = &websocket.Upgrader{
+		CheckOrigin: func(r *http.Request) bool { return true },
+	}
 	proxy.ServeHTTP(c.Writer, c.Request)
 }
